@@ -1,0 +1,9 @@
+[project]
+name = "hospital-readmission-risk"
+version = "0.1.0"
+description = "End-to-end SQL, LightGBM, and PyTorch pipeline for 30-day hospital readmission risk and CMS HRRP cost-impact modeling."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

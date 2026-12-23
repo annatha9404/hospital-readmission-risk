@@ -1,0 +1,253 @@
+{
+  "cohort": {
+    "eligible_encounters": 99343,
+    "unique_patients": 69990,
+    "readmission_30d_rate": 0.1139,
+    "train_encounters": 69510,
+    "val_encounters": 14982,
+    "test_encounters": 14851,
+    "test_patients": 10499,
+    "encoded_feature_dim": 170
+  },
+  "pytorch_training": {
+    "best_epoch": 16,
+    "best_val_auc": 0.6714
+  },
+  "lightgbm_training": {
+    "best_iteration": 236
+  },
+  "test_metrics_raw": {
+    "Logistic Regression": {
+      "roc_auc": 0.6696,
+      "pr_auc": 0.2193,
+      "brier_score": 0.2255,
+      "ece": 0.3537,
+      "precision_at_10pct": 0.2633,
+      "recall_at_10pct": 0.237,
+      "lift_at_10pct": 2.37,
+      "precision_at_20pct": 0.2145,
+      "recall_at_20pct": 0.3861,
+      "lift_at_20pct": 1.93
+    },
+    "PyTorch Residual MLP": {
+      "roc_auc": 0.6766,
+      "pr_auc": 0.2333,
+      "brier_score": 0.1452,
+      "ece": 0.205,
+      "precision_at_10pct": 0.2828,
+      "recall_at_10pct": 0.2545,
+      "lift_at_10pct": 2.55,
+      "precision_at_20pct": 0.2236,
+      "recall_at_20pct": 0.4024,
+      "lift_at_20pct": 2.01
+    },
+    "LightGBM": {
+      "roc_auc": 0.6779,
+      "pr_auc": 0.2412,
+      "brier_score": 0.0933,
+      "ece": 0.0051,
+      "precision_at_10pct": 0.2828,
+      "recall_at_10pct": 0.2545,
+      "lift_at_10pct": 2.55,
+      "precision_at_20pct": 0.2283,
+      "recall_at_20pct": 0.4109,
+      "lift_at_20pct": 2.05
+    }
+  },
+  "test_metrics_calibrated": {
+    "Logistic Regression": {
+      "roc_auc": 0.6686,
+      "pr_auc": 0.2114,
+      "brier_score": 0.0947,
+      "ece": 0.005,
+      "precision_at_10pct": 0.2626,
+      "recall_at_10pct": 0.2364,
+      "lift_at_10pct": 2.36,
+      "precision_at_20pct": 0.2155,
+      "recall_at_20pct": 0.3879,
+      "lift_at_20pct": 1.94
+    },
+    "PyTorch Residual MLP": {
+      "roc_auc": 0.677,
+      "pr_auc": 0.2255,
+      "brier_score": 0.0938,
+      "ece": 0.0059,
+      "precision_at_10pct": 0.2788,
+      "recall_at_10pct": 0.2509,
+      "lift_at_10pct": 2.51,
+      "precision_at_20pct": 0.2242,
+      "recall_at_20pct": 0.4036,
+      "lift_at_20pct": 2.02
+    },
+    "LightGBM": {
+      "roc_auc": 0.6766,
+      "pr_auc": 0.2311,
+      "brier_score": 0.0933,
+      "ece": 0.0065,
+      "precision_at_10pct": 0.2801,
+      "recall_at_10pct": 0.2521,
+      "lift_at_10pct": 2.52,
+      "precision_at_20pct": 0.2263,
+      "recall_at_20pct": 0.4073,
+      "lift_at_20pct": 2.04
+    }
+  },
+  "business_impact": {
+    "assumptions": {
+      "readmission_cost_usd": 15000.0,
+      "intervention_cost_usd": 1000.0,
+      "relative_risk_reduction": 0.25,
+      "theoretical_breakeven_prob": 0.2667
+    },
+    "optimal_threshold": {
+      "threshold": 0.22,
+      "flagged_pct": 0.0424,
+      "precision": 0.3857,
+      "recall": 0.1473,
+      "net_savings_per_10k": 189381.0
+    },
+    "capacity_tiers": [
+      {
+        "capacity_pct": 5,
+        "patients_per_10k": 500,
+        "precision": 0.3634,
+        "recall": 0.1636,
+        "lift": 3.27,
+        "net_savings_per_10k": 181469.0
+      },
+      {
+        "capacity_pct": 10,
+        "patients_per_10k": 1000,
+        "precision": 0.2801,
+        "recall": 0.2521,
+        "lift": 2.52,
+        "net_savings_per_10k": 50502.0
+      },
+      {
+        "capacity_pct": 15,
+        "patients_per_10k": 1500,
+        "precision": 0.2464,
+        "recall": 0.3327,
+        "lift": 2.22,
+        "net_savings_per_10k": -113965.0
+      },
+      {
+        "capacity_pct": 20,
+        "patients_per_10k": 2000,
+        "precision": 0.2263,
+        "recall": 0.4073,
+        "lift": 2.04,
+        "net_savings_per_10k": -303010.0
+      },
+      {
+        "capacity_pct": 25,
+        "patients_per_10k": 2500,
+        "precision": 0.2112,
+        "recall": 0.4752,
+        "lift": 1.9,
+        "net_savings_per_10k": -520504.0
+      }
+    ]
+  },
+  "fairness_audit": [
+    {
+      "attribute": "age_group",
+      "subgroup": "50-69",
+      "n": 5776,
+      "readmit_rate": 0.1032,
+      "roc_auc": 0.689,
+      "recall_at_top15pct": 0.3993,
+      "flag_rate": 0.1795
+    },
+    {
+      "attribute": "age_group",
+      "subgroup": "70-79",
+      "n": 3810,
+      "readmit_rate": 0.1157,
+      "roc_auc": 0.656,
+      "recall_at_top15pct": 0.4104,
+      "flag_rate": 0.2294
+    },
+    {
+      "attribute": "age_group",
+      "subgroup": "80+",
+      "n": 2869,
+      "readmit_rate": 0.1182,
+      "roc_auc": 0.6439,
+      "recall_at_top15pct": 0.4159,
+      "flag_rate": 0.2328
+    },
+    {
+      "attribute": "age_group",
+      "subgroup": "Under 50",
+      "n": 2396,
+      "readmit_rate": 0.1144,
+      "roc_auc": 0.7091,
+      "recall_at_top15pct": 0.4599,
+      "flag_rate": 0.1891
+    },
+    {
+      "attribute": "gender",
+      "subgroup": "Female",
+      "n": 7990,
+      "readmit_rate": 0.1096,
+      "roc_auc": 0.6788,
+      "recall_at_top15pct": 0.4258,
+      "flag_rate": 0.2128
+    },
+    {
+      "attribute": "gender",
+      "subgroup": "Male",
+      "n": 6861,
+      "readmit_rate": 0.1128,
+      "roc_auc": 0.6747,
+      "recall_at_top15pct": 0.4044,
+      "flag_rate": 0.1941
+    },
+    {
+      "attribute": "race",
+      "subgroup": "AfricanAmerican",
+      "n": 2755,
+      "readmit_rate": 0.1038,
+      "roc_auc": 0.6686,
+      "recall_at_top15pct": 0.4371,
+      "flag_rate": 0.2356
+    },
+    {
+      "attribute": "race",
+      "subgroup": "Caucasian",
+      "n": 11162,
+      "readmit_rate": 0.1143,
+      "roc_auc": 0.675,
+      "recall_at_top15pct": 0.413,
+      "flag_rate": 0.2009
+    },
+    {
+      "attribute": "race",
+      "subgroup": "Hispanic",
+      "n": 260,
+      "readmit_rate": 0.1038,
+      "roc_auc": 0.8038,
+      "recall_at_top15pct": 0.4815,
+      "flag_rate": 0.1769
+    },
+    {
+      "attribute": "race",
+      "subgroup": "Other",
+      "n": 250,
+      "readmit_rate": 0.096,
+      "roc_auc": 0.7248,
+      "recall_at_top15pct": 0.4583,
+      "flag_rate": 0.18
+    },
+    {
+      "attribute": "race",
+      "subgroup": "Unknown",
+      "n": 332,
+      "readmit_rate": 0.0873,
+      "roc_auc": 0.638,
+      "recall_at_top15pct": 0.2414,
+      "flag_rate": 0.1175
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Data & SQL
+data/raw/
+data/*.db
+data/*.parquet
+data/*.csv
+
+# Python environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Notebooks & OS
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Model artifacts (large binaries)
+models/*.pt
+models/*.joblib
